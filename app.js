@@ -422,6 +422,74 @@
     });
   });
 
+  // 4.5 Mobile Competitor Comparison Switcher & Pricing Carousel Sync
+  const compareTableWrap = document.getElementById("compareTableWrap");
+  document.querySelectorAll(".compare-mobile-tab").forEach((tab) => {
+    tab.addEventListener("click", () => {
+      document.querySelectorAll(".compare-mobile-tab").forEach((t) => {
+        t.classList.remove("is-active");
+        t.setAttribute("aria-selected", "false");
+      });
+      tab.classList.add("is-active");
+      tab.setAttribute("aria-selected", "true");
+      if (compareTableWrap) {
+        compareTableWrap.dataset.mobileCompare = tab.dataset.compareCol;
+      }
+    });
+  });
+
+  const pricingGrid = document.getElementById("pricingGrid");
+  const pricingTabs = Array.from(document.querySelectorAll(".pricing-mobile-tab"));
+  const priceCards = pricingGrid ? Array.from(pricingGrid.querySelectorAll(".price-card")) : [];
+
+  function setActivePricingTab(idx) {
+    pricingTabs.forEach((t, i) => {
+      t.classList.toggle("is-active", i === idx);
+    });
+  }
+
+  pricingTabs.forEach((tab) => {
+    tab.addEventListener("click", () => {
+      const idx = Number(tab.dataset.planIdx);
+      setActivePricingTab(idx);
+      const card = priceCards[idx];
+      if (pricingGrid && card) {
+        const left = card.offsetLeft - (pricingGrid.clientWidth - card.clientWidth) / 2;
+        pricingGrid.scrollTo({ left: Math.max(0, left), behavior: "smooth" });
+      }
+    });
+  });
+
+  if (pricingGrid && priceCards.length) {
+    // Center the popular "Pro" plan on mobile initial view so Starter peeks left & Franchise peeks right
+    if (window.matchMedia("(max-width: 720px)").matches && priceCards[1]) {
+      requestAnimationFrame(() => {
+        const card = priceCards[1];
+        const left = card.offsetLeft - (pricingGrid.clientWidth - card.clientWidth) / 2;
+        pricingGrid.scrollLeft = Math.max(0, left);
+      });
+    }
+
+    let scrollTimer;
+    pricingGrid.addEventListener("scroll", () => {
+      clearTimeout(scrollTimer);
+      scrollTimer = setTimeout(() => {
+        const center = pricingGrid.scrollLeft + pricingGrid.clientWidth / 2;
+        let closestIdx = 0;
+        let minDist = Infinity;
+        priceCards.forEach((card, idx) => {
+          const cardCenter = card.offsetLeft + card.clientWidth / 2;
+          const dist = Math.abs(cardCenter - center);
+          if (dist < minDist) {
+            minDist = dist;
+            closestIdx = idx;
+          }
+        });
+        setActivePricingTab(closestIdx);
+      }, 80);
+    });
+  }
+
   // 5. Free Trial / Consultation Modal
   const applyModal = document.getElementById("applyModal");
   const closeModalBtn = document.getElementById("closeModalBtn");

@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=3" />
+  <link rel="stylesheet" href="styles.css?v=4" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -261,6 +261,7 @@
           </p>
         </div>
 
+        <p class="mobile-swipe-hint" aria-hidden="true">← 좌우로 밀어서 확인하세요 →</p>
         <div class="pain-grid">
           <article class="pain-card">
             <div class="pain-card__illust" aria-hidden="true">
@@ -432,6 +433,7 @@
           </h2>
         </div>
 
+        <p class="mobile-swipe-hint" aria-hidden="true">← 좌우로 밀어서 6가지 핵심 기능 확인 →</p>
         <div class="features-grid">
           <article class="feature-card">
             <div class="feature-card__top">
@@ -692,13 +694,23 @@
           </p>
         </div>
 
-        <div class="compare-table-wrap">
+        <!-- Mobile Competitor Selector (Shows Side-by-Side Comparison without Clipping) -->
+        <div class="compare-mobile-tabs" role="tablist" aria-label="비교 대상 선택">
+          <button type="button" class="compare-mobile-tab is-active" data-compare-col="domestic" role="tab" aria-selected="true">
+            vs 국내 예약 (네이버·CRM)
+          </button>
+          <button type="button" class="compare-mobile-tab" data-compare-col="ota" role="tab" aria-selected="false">
+            vs 기존 외국인 중개·OTA
+          </button>
+        </div>
+
+        <div class="compare-table-wrap" id="compareTableWrap" data-mobile-compare="domestic">
           <table class="compare-table">
             <thead>
               <tr>
-                <th scope="col">비교 항목</th>
-                <th scope="col">국내 예약 프로그램<br /><span>(네이버예약·기존 CRM)</span></th>
-                <th scope="col">기존 외국인 중개 플랫폼<br /><span>(해외 OTA·대행 솔루션)</span></th>
+                <th scope="col" class="col-label">비교 항목</th>
+                <th scope="col" class="col-domestic">국내 예약 프로그램<br /><span>(네이버예약·기존 CRM)</span></th>
+                <th scope="col" class="col-ota">기존 외국인 중개 플랫폼<br /><span>(해외 OTA·대행 솔루션)</span></th>
                 <th scope="col" class="is-timeplex">
                   <span class="compare-best-badge">외국인 뷰티 최적화</span>
                   타임플렉스 (Timeplex)
@@ -707,64 +719,64 @@
             </thead>
             <tbody>
               <tr>
-                <th scope="row">솔루션 월 이용료</th>
-                <td>무료 ~ 월 수만 원<br /><small>(외국인 전용 기능 없음)</small></td>
-                <td>높은 초기 구축비 또는<br />플랫폼 종속 과금 구조</td>
-                <td class="is-timeplex">
+                <th scope="row" class="col-label">솔루션 월 이용료</th>
+                <td class="col-domestic" data-row-label="솔루션 월 이용료">무료 ~ 월 수만 원<br /><small>(외국인 전용 기능 없음)</small></td>
+                <td class="col-ota" data-row-label="솔루션 월 이용료">높은 초기 구축비 또는<br />플랫폼 종속 과금 구조</td>
+                <td class="is-timeplex" data-row-label="솔루션 월 이용료">
                   <strong>첫 6개월 0원 무료</strong><br />
                   <small>이후 월 1~3만 원 · 예약 수수료 업종별 문의</small>
                 </td>
               </tr>
               <tr>
-                <th scope="row">외국인 예약·인증</th>
-                <td><span class="cmp-no">✕</span> 한국 휴대폰 번호·본인인증 필요</td>
-                <td><span class="cmp-mid">△</span> 앱 설치·플랫폼 내부에서만 예약</td>
-                <td class="is-timeplex">
+                <th scope="row" class="col-label">외국인 예약·인증</th>
+                <td class="col-domestic" data-row-label="외국인 예약·인증"><span class="cmp-no">✕</span> 한국 휴대폰 번호·본인인증 필요</td>
+                <td class="col-ota" data-row-label="외국인 예약·인증"><span class="cmp-mid">△</span> 앱 설치·플랫폼 내부에서만 예약</td>
+                <td class="is-timeplex" data-row-label="외국인 예약·인증">
                   <span class="cmp-yes">✓</span> <strong>한국 번호 없이 웹에서 30초 예약</strong><br />
                   <small>인스타·구글 지도·ChatGPT 어디서든 바로 연결</small>
                 </td>
               </tr>
               <tr>
-                <th scope="row">해외카드·Apple Pay 결제</th>
-                <td><span class="cmp-no">✕</span> 해외카드 선결제·예약금 불가</td>
-                <td><span class="cmp-mid">△</span> 플랫폼 경유 결제만 지원</td>
-                <td class="is-timeplex">
+                <th scope="row" class="col-label">해외카드·Apple Pay 결제</th>
+                <td class="col-domestic" data-row-label="해외카드·Apple Pay 결제"><span class="cmp-no">✕</span> 해외카드 선결제·예약금 불가</td>
+                <td class="col-ota" data-row-label="해외카드·Apple Pay 결제"><span class="cmp-mid">△</span> 플랫폼 경유 결제만 지원</td>
+                <td class="is-timeplex" data-row-label="해외카드·Apple Pay 결제">
                   <span class="cmp-yes">✓</span> <strong>별도 해외 PG 없이 즉시 연동</strong><br />
                   <small>예약금·전액 선결제로 당일 노쇼 예방</small>
                 </td>
               </tr>
               <tr>
-                <th scope="row">다국어 채팅·DM 응대</th>
-                <td><span class="cmp-no">✕</span> 미지원 (파파고 수동 번역)</td>
-                <td><span class="cmp-no">✕</span> 인스타 DM·왓츠앱·라인 연동 불가</td>
-                <td class="is-timeplex">
+                <th scope="row" class="col-label">다국어 채팅·DM 응대</th>
+                <td class="col-domestic" data-row-label="다국어 채팅·DM 응대"><span class="cmp-no">✕</span> 미지원 (파파고 수동 번역)</td>
+                <td class="col-ota" data-row-label="다국어 채팅·DM 응대"><span class="cmp-no">✕</span> 인스타 DM·왓츠앱·라인 연동 불가</td>
+                <td class="is-timeplex" data-row-label="다국어 채팅·DM 응대">
                   <span class="cmp-yes">✓</span> <strong>100+ 언어 통합 자동 번역</strong><br />
                   <small>WhatsApp·LINE·인스타 DM을 한국어로 한 번에</small>
                 </td>
               </tr>
               <tr>
-                <th scope="row">현장 언어·상담 병목 해결</th>
-                <td><span class="cmp-no">✕</span> 미지원 (현장 번역 30분 소요)</td>
-                <td><span class="cmp-no">✕</span> 미지원</td>
-                <td class="is-timeplex">
+                <th scope="row" class="col-label">현장 언어·상담 병목 해결</th>
+                <td class="col-domestic" data-row-label="현장 언어·상담 병목 해결"><span class="cmp-no">✕</span> 미지원 (현장 번역 30분 소요)</td>
+                <td class="col-ota" data-row-label="현장 언어·상담 병목 해결"><span class="cmp-no">✕</span> 미지원</td>
+                <td class="is-timeplex" data-row-label="현장 언어·상담 병목 해결">
                   <span class="cmp-yes">✓</span> <strong>외국인 사전상담 앱 제공</strong><br />
                   <small>방문 전 모국어 작성 → 한국어 요약·주의사항 확인</small>
                 </td>
               </tr>
               <tr>
-                <th scope="row">시술 중·야간 외국어 전화</th>
-                <td><span class="cmp-no">✕</span> 부재중 시 예약 이탈</td>
-                <td><span class="cmp-no">✕</span> 미지원</td>
-                <td class="is-timeplex">
+                <th scope="row" class="col-label">시술 중·야간 외국어 전화</th>
+                <td class="col-domestic" data-row-label="시술 중·야간 외국어 전화"><span class="cmp-no">✕</span> 부재중 시 예약 이탈</td>
+                <td class="col-ota" data-row-label="시술 중·야간 외국어 전화"><span class="cmp-no">✕</span> 미지원</td>
+                <td class="is-timeplex" data-row-label="시술 중·야간 외국어 전화">
                   <span class="cmp-yes">✓</span> <strong>AI 전화비서 (사전신청)</strong><br />
                   <small>4개 국어 응대·예약 링크 안내·한국어 통화 요약</small>
                 </td>
               </tr>
               <tr>
-                <th scope="row">기존 시스템 병행</th>
-                <td>내국인 예약에만 최적화</td>
-                <td><span class="cmp-mid">△</span> 일정 따로 관리 (중복 예약 위험)</td>
-                <td class="is-timeplex">
+                <th scope="row" class="col-label">기존 시스템 병행</th>
+                <td class="col-domestic" data-row-label="기존 시스템 병행">내국인 예약에만 최적화</td>
+                <td class="col-ota" data-row-label="기존 시스템 병행"><span class="cmp-mid">△</span> 일정 따로 관리 (중복 예약 위험)</td>
+                <td class="is-timeplex" data-row-label="기존 시스템 병행">
                   <span class="cmp-yes">✓</span> <strong>기존 네이버예약·포스기 그대로 유지</strong><br />
                   <small>디자이너·룸 배정 및 해외 OTA 일정까지 통합</small>
                 </td>
@@ -796,7 +808,15 @@
           </p>
         </div>
 
-        <div class="pricing-grid">
+        <!-- Mobile Quick Plan Switcher -->
+        <div class="pricing-mobile-tabs" aria-label="요금제 바로 보기">
+          <button type="button" class="pricing-mobile-tab" data-plan-idx="0">스타터 · 1만</button>
+          <button type="button" class="pricing-mobile-tab is-active" data-plan-idx="1">프로 · 2.9만 ★</button>
+          <button type="button" class="pricing-mobile-tab" data-plan-idx="2">프랜차이즈</button>
+        </div>
+        <p class="mobile-swipe-hint" aria-hidden="true">← 좌우로 밀어서 요금제를 나란히 비교해 보세요 →</p>
+
+        <div class="pricing-grid" id="pricingGrid">
           <!-- Plan 1: Starter -->
           <article class="price-card">
             <div class="price-card__head">
@@ -1180,6 +1200,6 @@
     </div>
   </div>
 
-  <script src="app.js?v=3"></script>
+  <script src="app.js?v=4"></script>
 </body>
 </html>
