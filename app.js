@@ -8,7 +8,7 @@
   const rotatingPhrases = [
     "말 안 통해도",
     "노쇼 걱정 없이",
-    "첫 6개월 0원으로",
+    "첫 달 무료로",
     "월 1~3만 원으로"
   ];
   let phraseIdx = 0;
@@ -263,7 +263,7 @@
       eyebrow: "1차 핵심 파트너 · 프랜차이즈 본사 & 헤어 살롱",
       title: "전 지점 외국인 응대를 월 1~3만 원으로 표준화하세요",
       lead: "K-헤어·퍼스널 컷·두피스파를 찾는 외국인 관광객이 폭발적으로 늘고 있습니다. 지점마다 통역 직원을 둘 필요 없이, 본사와 각 지점이 디자이너별 외국인 예약·선결제·상담을 한 번에 관리할 수 있습니다.",
-      cta: "헤어 프랜차이즈·살롱 6개월 무료 신청 →",
+      cta: "헤어 프랜차이즈·살롱 무료 체험 신청 →",
       modalIndustry: "헤어미용 프랜차이즈 (본사/다지점)",
       points: [
         {
@@ -287,7 +287,7 @@
       eyebrow: "1차 핵심 파트너 · 에스테틱 & 스킨케어 샵",
       title: "시술 중에도 외국인 문의·예약금 결제까지 알아서 척척",
       lead: "손 관리를 하는 동안 스마트폰을 볼 수 없는 에스테틱 원장님에게 딱 맞습니다. 외국인 사전상담 앱으로 방문 전 피부 고민과 주의사항을 미리 받아두고, 해외카드 예약금 결제까지 자동으로 마무리할 수 있습니다.",
-      cta: "에스테틱·스킨케어 6개월 무료 신청 →",
+      cta: "에스테틱·스킨케어 무료 체험 신청 →",
       modalIndustry: "에스테틱 · 스킨케어",
       points: [
         {
@@ -311,7 +311,7 @@
       eyebrow: "확장 K-뷰티 업종 · 속눈썹 & 반영구 샵",
       title: "디자인 사진 상담부터 시술 전 주의사항 안내까지 한 번에",
       lead: "한국식 자연눈썹·속눈썹 펌은 외국인 여행객의 필수 코스입니다. 시술 전 반드시 알려야 하는 주의사항과 리터치 정책을 고객 모국어로 자동 발송하고 예약금까지 간편하게 받으세요.",
-      cta: "속눈썹·반영구 6개월 무료 신청 →",
+      cta: "속눈썹·반영구 무료 체험 신청 →",
       modalIndustry: "속눈썹 · 반영구",
       points: [
         {
@@ -324,7 +324,7 @@
         },
         {
           title: "월 1만 원 스타터로 1인 샵 부담 제로",
-          desc: "첫 6개월 0원 무료 체험 후에도 월 커피 두 잔 값(1만 원)으로 다국어 상담·예약 운영 (예약 수수료 업종별 문의)"
+          desc: "첫 달 무료(제휴코드 입력 시 6개월 무료) 후에도 월 커피 두 잔 값(1만 원)으로 다국어 상담·예약 운영 (예약 수수료 업종별 문의)"
         }
       ]
     },
@@ -335,7 +335,7 @@
       eyebrow: "확장 K-뷰티 업종 · 세신샵 & 프라이빗 스파",
       title: "외국인이 가장 많이 찾는 K-세신, 룸 배정·선결제를 깔끔하게",
       lead: "유튜브와 틱톡을 보고 방문하는 외국인 K-세신 고객! 1인실·커플실·단체 예약과 코스별 추가 옵션을 다국어 예약 링크에 담아두고, 사전상담 앱으로 주의사항까지 미리 확인받으면 현장 응대가 훨씬 수월해집니다.",
-      cta: "세신샵·스파 6개월 무료 신청 →",
+      cta: "세신샵·스파 무료 체험 신청 →",
       modalIndustry: "세신샵 · 헤드스파",
       points: [
         {
@@ -552,9 +552,13 @@
       e.preventDefault();
       const shop = document.getElementById("fShop").value.trim();
       const name = document.getElementById("fName").value.trim();
+      const referral = (document.getElementById("fReferral")?.value || "").trim();
       const industry = fIndustry.value;
+      const benefitText = referral
+        ? `제휴코드(<strong>${referral}</strong>) 적용 · <strong>6개월 무료 혜택</strong>`
+        : `<strong>첫 달 무료 혜택</strong> (제휴코드 보유 시 상담 중 전달 가능)`;
 
-      modalSuccessDesc.innerHTML = `<strong>${shop} (${industry})</strong> ${name}님, 신청이 완료되었습니다.<br />남겨주신 연락처로 담당자가 빠르게 연락드려 <strong>첫 6개월 무료 코드 및 다국어 메뉴 세팅</strong>을 도와드리겠습니다.`;
+      modalSuccessDesc.innerHTML = `<strong>${shop} (${industry})</strong> ${name}님, 신청이 완료되었습니다.<br />남겨주신 연락처로 담당자가 빠르게 연락드려 ${benefitText} 및 다국어 메뉴 세팅을 도와드리겠습니다.`;
       modalFormWrap.hidden = true;
       modalSuccessWrap.hidden = false;
       applyForm.reset();
