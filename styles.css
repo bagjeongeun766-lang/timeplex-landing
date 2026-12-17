@@ -753,6 +753,26 @@ select {
   color: var(--forest-800);
 }
 
+.channel-pill--soon {
+  background: rgba(255, 255, 255, 0.72);
+  border-style: dashed;
+  border-color: var(--taupe-500);
+  color: var(--ink-700);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.channel-pill--soon em {
+  font-style: normal;
+  font-size: 0.7rem;
+  font-weight: 800;
+  padding: 1px 6px;
+  border-radius: var(--radius-pill);
+  background: var(--cream-200);
+  color: var(--taupe-500);
+}
+
 /* ---------- Shared Section Layout ---------- */
 .section {
   padding: 96px 0;
