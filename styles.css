@@ -2551,24 +2551,11 @@ select {
   }
 
   .section {
-    padding: 48px 0;
-  }
-
-  .section-header {
-    margin-bottom: 24px;
-  }
-
-  .section-title {
-    font-size: 1.55rem;
-    margin-bottom: 10px;
-  }
-
-  .section-sub {
-    font-size: 0.92rem;
+    padding: 64px 0;
   }
 
   .hero {
-    padding: 26px 0 48px;
+    padding: 28px 0 56px;
   }
 
   .hero__kicker {
@@ -2629,11 +2616,7 @@ select {
     max-width: none;
   }
 
-  /* Compact 2x2 Metrics Grid on Mobile */
-  .metrics-section {
-    padding: 32px 0 36px;
-  }
-
+  /* 1. Compact 2x2 Metrics Grid on Mobile (Requested Image #3) */
   .metrics-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 10px;
@@ -2661,97 +2644,23 @@ select {
     line-height: 1.4;
   }
 
-  .channel-strip {
-    margin-top: 16px;
-    padding: 14px;
-    gap: 10px;
-  }
-
-  .channel-pill {
-    font-size: 0.74rem;
-    padding: 5px 10px;
-  }
-
-  /* Horizontal Swipe Carousels for Pain, Features, Pricing, Roadmap, Steps */
-  .pain-grid,
+  /* Other sections kept in original clean vertical layout */
   .features-grid,
-  .pricing-grid,
-  .roadmap-strip,
-  .steps-grid {
-    display: flex;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    -webkit-overflow-scrolling: touch;
-    gap: 12px;
-    margin-inline: -20px;
-    padding: 4px 20px 10px;
-    scrollbar-width: none;
-  }
-
-  .pain-grid::-webkit-scrollbar,
-  .features-grid::-webkit-scrollbar,
-  .pricing-grid::-webkit-scrollbar,
-  .roadmap-strip::-webkit-scrollbar,
-  .steps-grid::-webkit-scrollbar {
-    display: none;
-  }
-
-  .pain-card {
-    flex: 0 0 84%;
-    scroll-snap-align: start;
-    padding: 22px 20px;
-  }
-
-  .feature-card {
-    flex: 0 0 85%;
-    scroll-snap-align: start;
-    padding: 24px 20px;
-    gap: 12px;
-  }
-
-  .feature-card__title {
-    font-size: 1.15rem;
-  }
-
-  .feature-card__desc,
-  .feature-checks {
-    font-size: 0.86rem;
-  }
-
-  /* 2x2 Pre-Consultation Steps on Mobile */
-  .preconsult-steps {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
-    margin-bottom: 20px;
-  }
-
-  .preconsult-step {
-    padding: 14px 12px;
-  }
-
-  .preconsult-step strong {
-    font-size: 0.88rem;
-  }
-
-  .preconsult-step p {
-    font-size: 0.76rem;
-    line-height: 1.45;
+  .preconsult-steps,
+  .form-row,
+  .footer__grid {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .bottleneck-box {
-    margin-top: 24px;
-    padding: 26px 16px;
-  }
-
-  .bottleneck-box__head {
-    margin-bottom: 20px;
+    padding: 28px 20px;
   }
 
   .bottleneck-box__cta .btn {
     width: 100%;
   }
 
-  /* Side-by-Side Zero-Clip Mobile Comparison Table */
+  /* 2. Side-by-Side Zero-Clip Mobile Comparison Table (Requested Images #1 & #2) */
   .compare-mobile-tabs {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -2850,8 +2759,7 @@ select {
   }
 
   .compare-footer-cta {
-    margin-top: 16px;
-    padding: 18px;
+    padding: 20px;
     justify-content: center;
     text-align: center;
   }
@@ -2860,7 +2768,7 @@ select {
     width: 100%;
   }
 
-  /* Horizontal Pricing Carousel + Quick Switcher */
+  /* 3. Horizontal Pricing Carousel + Quick Switcher (Requested Image #4) */
   .pricing-mobile-tabs {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -2886,8 +2794,19 @@ select {
   }
 
   .pricing-grid {
-    padding-top: 18px;
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    gap: 12px;
+    margin-inline: -20px;
+    padding: 18px 20px 10px;
+    scrollbar-width: none;
     align-items: stretch;
+  }
+
+  .pricing-grid::-webkit-scrollbar {
+    display: none;
   }
 
   .price-card {
@@ -2902,43 +2821,14 @@ select {
     gap: 8px;
   }
 
-  /* Compact Roadmap & Onboarding Steps Carousel */
-  .roadmap-step,
-  .step-item {
-    flex: 0 0 78%;
-    scroll-snap-align: start;
-    padding: 18px 16px;
-  }
-
-  .roadmap-arrow {
-    display: none;
-  }
-
-  .onboarding-box {
-    margin-bottom: 48px;
-  }
-
-  .form-row,
-  .footer__grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
   .addon-item {
     flex-direction: column;
     gap: 8px;
-    padding: 16px;
-  }
-
-  .sim-chat-log {
-    min-height: 190px;
-    max-height: 240px;
-    padding: 14px;
   }
 
   .sim-pay-preview {
     flex-direction: column;
     align-items: stretch;
-    margin: 0 14px 14px;
   }
 
   .sim-applepay-btn {
